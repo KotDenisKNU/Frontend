@@ -3,74 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <title>Зворотній зв'язок - Omega Corp</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
+    <header style="background: #2c3e50; color: white; padding: 10px; text-align: center;">
         <h1>Зворотній зв'язок</h1>
         <nav>
-            <a href="index.html">На головну</a>
+            <a href="index.html" style="color: white;">На головну</a>
         </nav>
     </header>
 
-    <main>
+    <main class="feedback-container">
         <form action="#" method="post">
-            
             <fieldset>
                 <legend>Персональна інформація</legend>
                 
-                <p>
-                    <label for="fullname">Прізвище та ім'я:</label><br>
-                    <input type="text" id="fullname" name="fullname" required>
-                </p>
+                <label>Прізвище та ім'я: <input type="text" name="fullname" required></label>
+                <label>E-mail: <input type="email" name="email" required></label>
+                <label>Вік: <input type="number" name="age"></label>
 
-                <p>
-                    <label for="email">E-mail:</label><br>
-                    <input type="email" id="email" name="email" required>
-                </p>
-
-                <p>
-                    <label for="age">Вік:</label><br>
-                    <input type="number" id="age" name="age" min="18" max="100">
-                </p>
-
-                <p>
-                    <label>Освіта:</label><br>
-                    <input type="radio" id="full" name="education" value="full">
-                    <label for="full">Повна</label><br>
-                    <input type="radio" id="partial" name="education" value="partial">
-                    <label for="partial">Неповна</label><br>
-                    <input type="radio" id="higher" name="education" value="higher">
-                    <label for="higher">Вища</label><br>
-                    <input type="radio" id="professional" name="education" value="professional">
-                    <label for="professional">Професійна</label>
-                </p>
+                <div>
+                    <p style="margin: 0;">Освіта:</p>
+                    <label><input type="radio" name="edu" value="full"> Повна</label>
+                    <label><input type="radio" name="edu" value="higher"> Вища</label>
+                </div>
             </fieldset>
 
             <p>
-                <label for="purpose">Мета звернення:</label><br>
-                <select id="purpose" name="purpose">
-                    <option value="cooperation">Співпраця</option>
-                    <option value="complaint">Скарга на порушення права власності</option>
-                    <option value="proposal">Пропозиція</option>
-                    <option value="error">Наявність помилки</option>
-                </select>
+                <label>Мета звернення:<br>
+                    <select name="purpose" style="width: 100%; padding: 5px;">
+                        <option value="cooperation">Співпраця</option>
+                        <option value="complaint">Скарга</option>
+                        <option value="proposal">Пропозиція</option>
+                    </select>
+                </label>
             </p>
 
             <p>
-                <label for="details">Детально:</label><br>
-                <textarea id="details" name="details" rows="6" cols="50" maxlength="1000" placeholder="Опишіть ваше питання..."></textarea>
+                <label>Детально:<br>
+                    <textarea name="details" rows="5" style="width: 100%;"></textarea>
+                </label>
             </p>
 
             <p>
-                <input type="checkbox" id="consent" name="consent" required>
-                <label for="consent">Даю згоду на обробку інформації</label>
+                <label><input type="checkbox" required> Даю згоду на обробку інформації</label>
             </p>
 
-            <p>
-                <input type="submit" value="Надіслати">
-            </p>
-
+            <input type="submit" value="Надіслати" style="padding: 10px 20px; background: orange; border: none; cursor: pointer;">
         </form>
     </main>
 

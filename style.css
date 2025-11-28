@@ -1,0 +1,151 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+}
+
+h1, h2, h3 { color: #2c3e50; } 
+a { color: rgb(41, 128, 185); text-decoration: none; } 
+footer { background-color: midnightblue; color: white; padding: 15px; text-align: center; } 
+
+
+header.abs-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #e8e8e8;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 10; 
+}
+
+.home-page {
+    padding-top: 180px; 
+}
+
+.goal-section {
+    margin: 40px;      
+    padding: 0;        
+    border: 1px solid #ccc;
+    background: #fff;
+    height: 200px;     
+    overflow-y: scroll; 
+}
+
+.goal-content {
+    padding: 10px; 
+}
+
+.goal-section::after {
+    content: " 👨‍💼"; 
+    font-size: 2em;
+    display: block;
+    text-align: center;
+    background: #eee;
+}
+
+.founders-table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    width: 80%;
+    background: white;
+    transition: transform 0.3s ease; 
+}
+
+.founders-table:hover {
+    transform: scale(1.05); 
+}
+
+.founders-table th, .founders-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.contact-address {
+    font-style: normal;
+    font-weight: bold;
+    transition: text-shadow 2s ease; 
+    cursor: help;
+}
+
+.contact-address:hover {
+    text-shadow: 3px 3px 5px rgba(0,0,0,0.5);
+}
+
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    margin-top: 100px;
+}
+
+header.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-bottom: 3px solid darkorange;
+    z-index: 100;
+    padding: 10px;
+}
+
+
+.activity-card {
+    border: 4px double darkorange;    
+    border-right: 3px solid darkorange; 
+    padding: 15px;
+    background: #fff;
+}
+
+.state-info {
+    font-weight: 300; 
+    font-size: 0.8em; 
+    font-style: italic; 
+    color: #555;
+}
+
+.activity-card img {
+    width: 100%;
+    transition: filter 0.5s ease;
+}
+
+.activity-card:hover img {
+    filter: saturate(200%);
+}
+
+.back-link:active {
+    color: darkgreen;
+}
+
+.feedback-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+}
+
+form {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+fieldset {
+    border: 2px solid #2c3e50;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
