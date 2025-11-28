@@ -3,43 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <title>Напрями діяльності - Omega Corp</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Корпорація "Omega Corp" [Logo]</h1>
+    <header class="fixed-header">
+        <h1>Корпорація "Omega Corp" - Діяльність</h1>
     </header>
 
-    <main>
-        <h2>Наші проекти та напрями</h2>
-        
-        <ul>
-            <li>
-                <article>
-                    <img src="energy_placeholder.jpg" alt="Зелена енергетика" width="200">
-                    <h3>Зелена енергетика</h3>
-                    <p>Будівництво сонячних електростанцій на півдні країни.</p>
-                    <p><i>Зв'язок з держ. органами:</i> Ліцензія Міністерства енергетики №12345.</p>
-                </article>
-            </li>
-             <li>
-                <article>
-                    <img src="it_placeholder.jpg" alt="IT Консалтинг" width="200">
-                    <h3>IT Консалтинг та Кібербезпека</h3>
-                    <p>Розробка захищених систем для банківського сектору.</p>
-                    <p><i>Зв'язок з держ. органами:</i> Співпраця з Кіберполіцією.</p>
-                </article>
-            </li>
-        </ul>
+    <main class="activities-grid">
+        <article class="activity-card" id="card-energy">
+            <div class="flip-container">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="energy_placeholder.jpg" alt="Зелена енергетика">
+                    </div>
+                    <div class="flip-back">
+                        <p>Закон України "Про альтернативні джерела енергії", ст. 9.</p>
+                    </div>
+                </div>
+            </div>
+            <h3>Зелена енергетика</h3>
+            <p>Будівництво сонячних електростанцій.</p>
+            <p class="state-info">Зв'язок з держ. органами: Ліцензія Міністерства енергетики.</p>
+        </article>
 
-        <p>
-            <a href="index.html"><button>На Головну сторінку</button></a>
-        </p>
+        <article class="activity-card" id="card-it">
+            <div class="flip-container">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="it_placeholder.jpg" alt="IT Консалтинг">
+                    </div>
+                    <div class="flip-back">
+                        <p>Закон України "Про захист інформації", ст. 14.</p>
+                    </div>
+                </div>
+            </div>
+            <h3>IT Консалтинг</h3>
+            <p>Розробка захищених систем.</p>
+            <p class="state-info">Зв'язок з держ. органами: Співпраця з Кіберполіцією.</p>
+        </article>
     </main>
+
+    <div style="text-align: center; margin: 20px;">
+        <a href="index.html" class="back-link">Повернутися на Головну</a>
+    </div>
 
     <footer>
         <p>&copy; 2025 Корпорація "Omega Corp"</p>
     </footer>
 
+    <div id="modal-overlay">
+        <div id="modal-box">
+            <h3 style="color: red;">⚠️ ПОПЕРЕДЖЕННЯ</h3>
+            <p>Увага! Даний напрям діяльності регулюється законом про воєнний стан.</p>
+            <p>Введіть "ЗГОДЕН" для продовження:</p>
+            <input type="text" id="modal-confirm" placeholder="ЗГОДЕН">
+            <button id="modal-btn" style="margin-top: 10px;">Підтвердити</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
