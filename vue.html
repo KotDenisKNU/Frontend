@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Omega Corp - SPA (Vue.js)</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <style>
+        nav a { cursor: pointer; }
+        nav a.active { color: orange; border-bottom: 2px solid orange; }
+        
+        .ticker-text {
+            color: red;
+            font-weight: 900;
+            font-size: 1.2em;
+            min-height: 1.5em;
+            text-align: center;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <header class="fixed-header"> <h1>Корпорація "Omega Corp" </h1>
+            <nav>
+                <ul>
+                    <li><a @click.prevent="currentTab = 'home'" :class="{ active: currentTab === 'home' }">Головна</a></li>
+                    <li><a @click.prevent="currentTab = 'activities'" :class="{ active: currentTab === 'activities' }">Напрями діяльності</a></li>
+                    <li><a @click.prevent="currentTab = 'feedback'" :class="{ active: currentTab === 'feedback' }">Зворотній зв'язок</a></li>
+                </ul>
+            </nav>
+            
+            <div v-if="currentTab === 'home'" class="ticker-text">{{ printedText }}</div>
+        </header>
+
+        <main style="padding-top: 140px;"> <div v-if="currentTab === 'home'">
+                <article class="goal-section">
+                    <div class="goal-content">
+                        <h2>Наша місія (Vue версія)</h2>
+                        <p>Ми будуємо майбутнє через інновації. (Текст для скролу... повтор...)</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <ol type="I">
+                            <li>Впровадження новітніх технологій;</li>
+                            <li>Екологічна безпека регіонів;</li>
+                            <li>Створення робочих місць;</li>
+                        </ol>
+                    </div>
+                </article>
+
+                <section>
+                    <h3 style="text-align:center">Інформація про засновників</h3>
+                    <table class="founders-table" border="1" cellpadding="5" style="margin: 0 auto;">
+                        <thead>
+                            <tr>
+                                <th rowspan="2">Прізвище</th>
+                                <th colspan="2">Кваліфікація</th>
+                                <th rowspan="2">Посада</th>
+                            </tr>
+                            <tr><th>Досвід</th><th>Освіта</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="founder in founders" :key="founder.name">
+                                <td>{{ founder.name }}</td>
+                                <td>{{ founder.exp }}</td>
+                                <td>{{ founder.edu }}</td>
+                                <td>{{ founder.role }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+
+            <div v-if="currentTab === 'activities'">
+                <div class="activities-grid">
+                    <article v-for="item in activities" :key="item.id" 
+                             class="activity-card" 
+                             @mouseenter="checkModalTrigger(item)">
+                        
+                        <div class="flip-container">
+                            <div class="flip-inner">
+                                <div class="flip-front">
+                                    <img :src="item.img" :alt="item.title">
+                                </div>
+                                <div class="flip-back">
+                                    <p>{{ item.lawText }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.desc }}</p>
+                        <p class="state-info">{{ item.stateInfo }}</p>
+                    </article>
+                </div>
+
+                <div v-if="showModal" id="modal-overlay" style="display: flex;">
+                    <div id="modal-box">
+                        <h3 style="color: red;">⚠️ ПОПЕРЕДЖЕННЯ</h3>
+                        <p>Напрям "{{ modalTargetName }}" регулюється спеціальним законом.</p>
+                        <p>Введіть "ЗГОДЕН":</p>
+                        <input type="text" v-model="modalInput" placeholder="ЗГОДЕН">
+                        <button @click="confirmModal" style="margin-top: 10px;">Підтвердити</button>
+                    </div>
+                </div>
+            </div>
+
+            <div v-if="currentTab === 'feedback'">
+                <div class="feedback-container">
+                    <form @submit.prevent="submitForm">
+                        <fieldset>
+                            <legend>Персональна інформація</legend>
+                            <label>Ім'я: <input type="text" v-model="form.name" required></label>
+                            <label>E-mail: <input type="email" v-model="form.email" required></label>
+                        </fieldset>
+
+                        <p>
+                            <label>Детально:<br>
+                                <textarea v-model="form.details" rows="5" style="width: 100%;"
+                                          @mouseover="showTooltip = true"
+                                          @mouseleave="showTooltip = false"
+                                          :class="{ 'details-active': showTooltip }">
+                                </textarea>
+                            </label>
+                        </p>
+                        
+                        <div v-if="showTooltip" class="custom-tooltip" 
+                             style="position: absolute; right: 20%; background: #2c3e50; color: white; padding: 10px;">
+                            Дякуючи Вам, ми стаємо кращі!
+                        </div>
+
+                        <input type="submit" value="Надіслати (Console)" style="background:orange; border:none; padding:10px;">
+                    </form>
+                </div>
+            </div>
+
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 Корпорація "Omega Corp"</p>
+        </footer>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    currentTab: 'home',
+                    fullText: "УВАГА! У зв'язку з релокацією офісу можливі затримки.",
+                    printedText: "",
+                    founders: [
+                        { name: "Петренко О.В.", exp: "15 років", edu: "MBA", role: "CEO" },
+                        { name: "Сидоренко І.М.", exp: "20 років", edu: "КНУ", role: "CTO" }
+                    ],
+                    activities: [
+                        { id: 1, title: "Зелена енергетика", desc: "СЕС", stateInfo: "Ліцензія Міненерго", img: "energy_placeholder.jpg", lawText: "Закон про зелений тариф", triggerModal: false },
+                        { id: 2, title: "IT Консалтинг", desc: "Кібербезпека", stateInfo: "Співпраця з Кіберполіцією", img: "it_placeholder.jpg", lawText: "Закон про захист даних", triggerModal: true }
+                    ],
+                    showModal: false,
+                    modalInput: "",
+                    modalTargetName: "",
+                    modalConfirmed: false,
+                    form: { name: "", email: "", details: "" },
+                    showTooltip: false
+                }
+            },
+            methods: {
+                startTypewriter() {
+                    this.printedText = "";
+                    let i = 0;
+                    const type = () => {
+                        if (i < this.fullText.length && this.currentTab === 'home') {
+                            this.printedText += this.fullText.charAt(i);
+                            i++;
+                            setTimeout(type, 100);
+                        }
+                    };
+                    type();
+                },
+                checkModalTrigger(item) {
+                    if (item.triggerModal && !this.modalConfirmed) {
+                        this.modalTargetName = item.title;
+                        this.showModal = true;
+                    }
+                },
+                confirmModal() {
+                    if (this.modalInput.toUpperCase().trim() === "ЗГОДЕН") {
+                        this.showModal = false;
+                        this.modalConfirmed = true;
+                        alert("Доступ дозволено!");
+                    } else {
+                        alert("Введіть слово ЗГОДЕН");
+                    }
+                },
+                submitForm() {
+                    alert(`Форма відправлена: ${this.form.name}`);
+                }
+            },
+            watch: {
+                currentTab(newTab) {
+                    if (newTab === 'home') {
+                        this.startTypewriter();
+                    }
+                }
+            },
+            mounted() {
+                this.startTypewriter();
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

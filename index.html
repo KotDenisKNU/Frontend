@@ -3,35 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <title>Корпорація "Omega Corp"</title>
-</head>
-<body>
+    <link rel="stylesheet" href="style.css"> </head>
+<body class="home-page">
 
-    <header>
+    <header class="abs-header">
         <h1>Корпорація "Omega Corp"</h1>
         <nav>
             <ul>
-                <li><a href="activities.html">Напрями діяльності</a></li> <li><a href="feedback.html">Зворотній зв'язок</a></li> </ul>
+                <li><a href="activities.html">Напрями діяльності</a></li>
+                <li><a href="feedback.html">Зворотній зв'язок</a></li>
+            </ul>
         </nav>
         <div>
             <button>Перейти у власний кабінет</button>
             <button>Зареєструватись</button>
         </div>
+        <div id="news-ticker"></div>
     </header>
 
     <main>
-        <article>
-            <h2>Наша місія</h2>
-            <p>Ми будуємо майбутнє через інновації та сталий розвиток.</p>
-            <ol type="I">
-                <li>Впровадження новітніх технологій у виробництво;</li>
-                <li>Забезпечення екологічної безпеки регіонів;</li>
-                <li>Створення робочих місць міжнародного стандарту.</li>
-            </ol>
+        <article class="goal-section">
+            <div class="goal-content">
+                <h2>Наша місія</h2>
+                <p>Ми будуємо майбутнє через інновації та сталий розвиток. Цей текст спеціально зроблений довшим, щоб продемонструвати смугу прокручування, яка вимагається загальними правилами лабораторної роботи. Ми віримо в технології, людей та безмежні можливості.</p>
+                <ol type="I">
+                    <li>Впровадження новітніх технологій;</li>
+                    <li>Екологічна безпека регіонів;</li>
+                    <li>Створення робочих місць;</li>
+                    <li>Підтримка соціальних ініціатив;</li>
+                    <li>Розвиток інфраструктури.</li>
+                </ol>
+            </div>
         </article>
 
         <section>
             <h3>Інформація про засновників</h3>
-            <table border="1" cellpadding="5">
+            <table class="founders-table" border="1" cellpadding="5">
                 <thead>
                     <tr>
                         <th rowspan="2">Прізвище та ініціали</th>
@@ -54,7 +61,8 @@
                     </tr>
                     <tr>
                         <td>Сидоренко І.М.</td>
-                        <td rowspan="2">20 років</td> <td>КНУ ім. Шевченка</td>
+                        <td rowspan="2">20 років</td>
+                        <td>КНУ ім. Шевченка</td>
                         <td>CTO</td>
                         <td>25%</td>
                     </tr>
@@ -64,48 +72,26 @@
                         <td>CFO</td>
                         <td>25%</td>
                     </tr>
-                    <tr>
-                        <td>Інвестори (група А)</td>
-                        <td>Різний</td>
-                        <td>Вища</td>
-                        <td>Рада директорів</td>
-                        <td>10%</td>
-                    </tr>
-                    <tr>
-                        <td>Інвестори (група Б)</td>
-                        <td>Різний</td>
-                        <td>Вища</td>
-                        <td>Рада директорів</td>
-                        <td>10%</td>
-                    </tr>
                 </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="5">Дані оновлено станом на 2025 рік</td> </tr>
-                </tfoot>
             </table>
-        </section>
-
-        <section>
-            <p>
-                Наша корпорація — це <b>гарантія</b> <i>стабільності</i>, <u>надійності</u> та <em>безумовного</em> <span>успіху</span>!
-            </p>
         </section>
     </main>
 
-    <aside>
-        <h3>Партнери та ресурси</h3>
+    <aside style="float: right; width: 20%; padding: 10px; background: #fff; margin: 20px;">
+        <h3>Партнери</h3>
         <ul>
-            <li><a href="https://www.nasdaq.com" target="_blank">Біржа NASDAQ</a></li> <li><a href="https://linkedin.com" target="_blank">Наш LinkedIn</a></li> </ul>
+            <li><a href="#">Біржа NASDAQ</a></li>
+        </ul>
     </aside>
 
-    <footer>
-        <address>
+    <footer style="clear: both;">
+        <address class="contact-address">
             м. Київ, вул. Ділова, 5.<br>
             Тел: +380449999999
         </address>
         <p>&copy; 2025 Корпорація "Omega Corp"</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
